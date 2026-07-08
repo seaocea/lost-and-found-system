@@ -1,0 +1,22 @@
+# ====== PROTEKSI FOLDER PUBLIC/STORAGE ======
+
+# Cegah directory listing
+Options -Indexes
+
+# Blokir akses ke semua file berbahaya
+<FilesMatch "\.(php|phtml|php3|php4|php5|py|pl|sh|exe|cgi|bin|asp|aspx|jsp|do)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Izinkan akses ke file gambar, video, dan assets
+<FilesMatch "\.(jpg|jpeg|png|gif|webp|svg|ico|mp4|mov|avi|webm|mp3|wav|pdf|css|js|woff|woff2|ttf|eot|otf|json|xml)$">
+    Order allow,deny
+    Allow from all
+</FilesMatch>
+
+# Proteksi file .htaccess itu sendiri
+<Files ".htaccess">
+    Order allow,deny
+    Deny from all
+</Files>
